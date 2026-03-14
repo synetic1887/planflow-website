@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --planflow-yellow: #F5D442;
+  --planflow-yellow-dark: #E5C432;
+  --planflow-dark: #1a1a1a;
+  --planflow-darker: #0d0d0d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-planflow-yellow: var(--planflow-yellow);
+  --color-planflow-yellow-dark: var(--planflow-yellow-dark);
+  --color-planflow-dark: var(--planflow-dark);
+  --color-planflow-darker: var(--planflow-darker);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--planflow-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--planflow-yellow);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--planflow-yellow-dark);
+}
+
+/* Animated gradient background */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.gradient-animate {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* Glow effect */
+.glow-yellow {
+  box-shadow: 0 0 20px rgba(245, 212, 66, 0.3), 0 0 60px rgba(245, 212, 66, 0.1);
+}
+
+.glow-yellow-hover:hover {
+  box-shadow: 0 0 30px rgba(245, 212, 66, 0.5), 0 0 80px rgba(245, 212, 66, 0.2);
+}
+
+/* Text gradient */
+.text-gradient-yellow {
+  background: linear-gradient(135deg, #F5D442, #FFE98A, #F5D442);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Grid pattern overlay */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(245, 212, 66, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 212, 66, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Particle float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-20px) rotate(5deg); }
+  66% { transform: translateY(10px) rotate(-3deg); }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse ring */
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--planflow-yellow);
+  border-radius: inherit;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* Counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Line draw */
+@keyframes drawLine {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.line-draw {
+  position: relative;
+}
+
+.line-draw::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 2px;
+  background: var(--planflow-yellow);
+  animation: drawLine 1s ease-out forwards;
+}
+
+/* Magnetic button effect */
+.magnetic-btn {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245, 212, 66, 0.3), transparent);
 }
